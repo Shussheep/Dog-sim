@@ -6,7 +6,8 @@ public class Pet : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private string state = "wander";
     Rigidbody rb;
-    public float rotationSpeed = 0.3f;
+    public float rotationSpeed = 0.9f;
+    public float speed = 100;
     float timecount = 0;
     Quaternion direction;
     GameObject target;
@@ -18,7 +19,7 @@ public class Pet : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
         if (state == "wander")
         {
@@ -35,26 +36,50 @@ public class Pet : MonoBehaviour
         }
         if (state == "chase")
         {
-            direction = Quaternion.Euler(transform.position - target.transform.position);
+           direction = Quaternion.LookRotation(target.transform.position - transform.position);
 
             rb.MoveRotation(Quaternion.Lerp(transform.rotation, direction, timecount));
+            // rb.linearVelocity = transform.forward * speed;
+            rb.AddForce(transform.forward * speed * GetSpeedMult(), ForceMode.Force);
             timecount += rotationSpeed * Time.deltaTime;
+            Debug.Log(transform.forward);
+        }  
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.GetComponent<DogItem>() != null)
+        {
+            Destroy(collision.gameObject);
+            state = "wander";
         }
     }
 
-    private void OnTriggerEnter(Collider other)
+    private float GetSpeedMult()
     {
-       
+        float ret = Vector3.Distance(transform.position,target.transform.position);
+        if (ret > 10)
+        {
+            ret = 2;
+        }
+        else 
+        {
+            ret /= 5;
+            ret += 1;
+        }
+        return ret ;
     }
 
-    public void HanddleVission(Collider other)
+    public void HanddleVission(GameObject other)
     {
-        if (other.tag == "toy")
+        if (target == null) 
         {
-            state = "wander";
-            target = other.gameObject;
+            state = "chase";
+            target = other;
             timecount = 0;
             Debug.Log("found a toy of " + other.gameObject.name);
         }
+            
+        
     }
 }
