@@ -3,7 +3,8 @@ using UnityEngine;
 public class DogItem : MonoBehaviour
 {
     public Pet pet;
-     private float tolarance = 0.97f;
+    private float tolarance = 0.97f;
+    [SerializeField] private bool isActive = false;
    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -14,15 +15,22 @@ public class DogItem : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
-        Vector3 lookAtDir =     gameObject.transform.position - pet.gameObject.transform.position;
-        if (Mathf.Abs(Quaternion.Dot(pet.gameObject.transform.rotation, Quaternion.LookRotation(lookAtDir))) > tolarance )
+        if (isActive)
         {
-            Debug.Log("found " + tolarance);
-            pet.HanddleVission(gameObject);
+            Vector3 lookAtDir = gameObject.transform.position - pet.gameObject.transform.position;
+            if (Mathf.Abs(Quaternion.Dot(pet.gameObject.transform.rotation, Quaternion.LookRotation(lookAtDir))) > tolarance)
+            {
+                Debug.Log("found " + tolarance);
+                pet.HanddleVission(gameObject);
+            }
         }
+
         
     
 
+    }
+    public void setActive(bool t) 
+    {
+        isActive = t;
     }
 }
