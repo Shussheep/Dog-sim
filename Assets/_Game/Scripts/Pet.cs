@@ -11,11 +11,18 @@ public class Pet : MonoBehaviour
     float timecount = 0;
     Quaternion direction;
     GameObject target;
+    private Animator anim;
+    private AudioSource ad;
+    private CharacterLookController look;
+    [SerializeField] private GameObject defaultLook;
     void Start()
     {
         //   Vector3 direction = new Vector3(0, Random.Range(0, 360), 0);
         direction = Quaternion.Euler(new Vector3(0, Random.Range(0, 360), 0));
         rb = GetComponent<Rigidbody>();
+        anim = GetComponent<Animator>();
+        ad = GetComponent<AudioSource>();
+        look = GetComponent<CharacterLookController>();
     }
 
     // Update is called once per frame
@@ -27,6 +34,7 @@ public class Pet : MonoBehaviour
             {
                 direction = Quaternion.Euler(new Vector3(0, Random.Range(0, 360), 0));
                 timecount = 0;
+                ad.Play();
             }
 
 
@@ -36,7 +44,9 @@ public class Pet : MonoBehaviour
         }
         if (state == "chase")
         {
-           direction = Quaternion.LookRotation(target.transform.position - transform.position);
+            look.aimTarget = target.transform;
+            anim.SetBool("Running", true);
+            direction = Quaternion.LookRotation(target.transform.position - transform.position);
 
             rb.MoveRotation(Quaternion.Lerp(transform.rotation, direction, timecount));
             // rb.linearVelocity = transform.forward * speed;
@@ -50,7 +60,10 @@ public class Pet : MonoBehaviour
     {
         if (collision.gameObject.GetComponent<DogItem>() != null)
         {
-            Destroy(collision.gameObject);
+            anim.SetBool("Running", false);
+            anim.SetTrigger("EatTreat");
+            look.aimTarget = defaultLook.transform;
+            Destroy(collision.gameObject, 0.83f);
             state = "wander";
         }
     }
