@@ -9,7 +9,7 @@ public class DogItem : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-       
+        pet = FindAnyObjectByType<Pet>();
     }
 
     // Update is called once per frame
