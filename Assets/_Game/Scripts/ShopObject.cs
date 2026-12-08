@@ -24,13 +24,18 @@ public class ShopObject : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (shop.money > cost)
+        if (!isBoght)
         {
-            g.enabled = true;
+            if (shop.money > cost)
+            {
+                g.enabled = true;
+            }
+            else
+            {
+                g.enabled = false;
+            }
         }
-        else {
-            g.enabled = false;
-        }
+       
     }
     void LockBody(bool should) 
     {
