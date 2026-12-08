@@ -84,7 +84,7 @@ PrefabInstance:
       addedObject: {fileID: -3532472040165362178}
     - targetCorrespondingSourceObject: {fileID: 5553500551040947074, guid: d0c00082fbae52742bbd03cc0bccf5ea, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7758737859047629680}
+      addedObject: {fileID: 4648734628299158470}
   m_SourcePrefab: {fileID: 100100000, guid: d0c00082fbae52742bbd03cc0bccf5ea, type: 3}
 --- !u!1 &4990971950283978418 stripped
 GameObject:
@@ -299,14 +299,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DogItem
   pet: {fileID: 0}
   isActive: 0
---- !u!136 &7758737859047629680
-CapsuleCollider:
+--- !u!65 &4648734628299158470
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4990971950283978418}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 9dfce9feba2bb554faaad677ef18812b, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -317,11 +317,9 @@ CapsuleCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.041421954
-  m_Height: 0.22844037
-  m_Direction: 0
-  m_Center: {x: -0.02679579, y: 0.031421956, z: 0}
+  serializedVersion: 3
+  m_Size: {x: 0.20344356, y: 0.09165645, z: 0.04755068}
+  m_Center: {x: -0.012895659, y: 0.030850887, z: -0.008255601}
 --- !u!4 &5622935618342169608 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5069417104131426616, guid: d0c00082fbae52742bbd03cc0bccf5ea, type: 3}
