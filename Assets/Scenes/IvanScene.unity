@@ -305,12 +305,6 @@ MonoBehaviour:
       m_Calls: []
   m_FirstSelectEntered:
     m_PersistentCalls:
-      m_Calls: []
-  m_LastSelectExited:
-    m_PersistentCalls:
-      m_Calls: []
-  m_SelectEntered:
-    m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 60026132}
         m_TargetAssemblyTypeName: ShopObject, Assembly-CSharp
@@ -336,6 +330,12 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  m_LastSelectExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_SelectEntered:
+    m_PersistentCalls:
+      m_Calls: []
   m_SelectExited:
     m_PersistentCalls:
       m_Calls: []
@@ -456,7 +456,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 651ef0b5be5adad4eb0daa48fb76433d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShopObject
-  isBoght: 0
   shop: {fileID: 1907339039}
   cost: 10
 --- !u!1 &73967066
