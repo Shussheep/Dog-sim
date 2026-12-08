@@ -456,7 +456,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 651ef0b5be5adad4eb0daa48fb76433d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShopObject
-  shop: {fileID: 0}
+  shop: {fileID: 1907339039}
   cost: 1
 --- !u!1 &73967066
 GameObject:
@@ -3111,15 +3111,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5622935618342169608, guid: 0e064c0399710284dad3919fe677f605, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.609738
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5622935618342169608, guid: 0e064c0399710284dad3919fe677f605, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.223
+      value: 0.378
       objectReference: {fileID: 0}
     - target: {fileID: 5622935618342169608, guid: 0e064c0399710284dad3919fe677f605, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -3.263774
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5622935618342169608, guid: 0e064c0399710284dad3919fe677f605, type: 3}
       propertyPath: m_LocalRotation.w
@@ -3151,20 +3151,28 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7323710484412596849, guid: 0e064c0399710284dad3919fe677f605, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.931
+      value: 0.418
       objectReference: {fileID: 0}
     - target: {fileID: 7323710484412596849, guid: 0e064c0399710284dad3919fe677f605, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.797
+      value: 1.052
       objectReference: {fileID: 0}
     - target: {fileID: 7323710484412596849, guid: 0e064c0399710284dad3919fe677f605, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -1.006
+      value: -4.046
       objectReference: {fileID: 0}
     - target: {fileID: 7367110068965869562, guid: 0e064c0399710284dad3919fe677f605, type: 3}
       propertyPath: shop
       value: 
       objectReference: {fileID: 1907339039}
+    - target: {fileID: 7758737859047629680, guid: 0e064c0399710284dad3919fe677f605, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 13400000, guid: acb78fcb0450e4fb8b9fb4a2efa13fac, type: 2}
+    - target: {fileID: 8937868549658440011, guid: 0e064c0399710284dad3919fe677f605, type: 3}
+      propertyPath: m_InteractionManager
+      value: 
+      objectReference: {fileID: 1832217572}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
