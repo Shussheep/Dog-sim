@@ -9,7 +9,7 @@ public class AddDogPickUp : MonoBehaviour
 
     private void Start()
     {
-        sc.enabled = false;
+    //    sc.enabled = false;
     }
     public void AddDogPickUpAblity() 
     {
