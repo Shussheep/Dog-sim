@@ -11,5 +11,6 @@ public class AddDogPickUp : MonoBehaviour
     public void AddDogPickUpAblity() 
     {
         sc.enabled = true;
+        Destroy(gameObject);
     }
 }
