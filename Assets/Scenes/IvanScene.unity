@@ -263,7 +263,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 416518ae82dd7f648b3a589c30dbaf4f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AddDogPickUp
-  sc: {fileID: 0}
+  sc: {fileID: 140862010}
 --- !u!114 &60026130
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -658,12 +658,17 @@ Transform:
   - {fileID: 5615912}
   m_Father: {fileID: 1426161224}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &140862010 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8534352738833353148, guid: 9f370062785efc0449d89305e8e7892a, type: 3}
+  m_PrefabInstance: {fileID: 1462416907}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &140862011 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5320025717203277816, guid: 9f370062785efc0449d89305e8e7892a, type: 3}
   m_PrefabInstance: {fileID: 1462416907}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 140862010}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9a417df0d9ec8fa40b7ae0b1c1948650, type: 3}
