@@ -60,7 +60,7 @@ public class Pet : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.GetComponent<DogItem>() != null)
+        if (collision.gameObject.GetComponent<DogItem>() != null && collision.gameObject.GetComponent<DogItem>().isActive)
         {
             anim.SetBool("Running", false);
             anim.SetTrigger("EatTreat");

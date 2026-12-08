@@ -4,7 +4,7 @@ public class DogItem : MonoBehaviour
 {
     public Pet pet;
     private float tolarance = 0.97f;
-    [SerializeField] private bool isActive = false;
+    [SerializeField] public bool isActive = false;
    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
