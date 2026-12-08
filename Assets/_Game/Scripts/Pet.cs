@@ -114,6 +114,7 @@ public class Pet : MonoBehaviour
 
     public void alert() 
     {
+        if(state != "chase")
         state = "wander";
     }
 }
