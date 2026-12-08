@@ -15,6 +15,7 @@ public class Pet : MonoBehaviour
     private AudioSource ad;
     private CharacterLookController look;
     [SerializeField] private GameObject defaultLook;
+    [SerializeField] private ParentShop shop;
     void Start()
     {
         //   Vector3 direction = new Vector3(0, Random.Range(0, 360), 0);
@@ -23,6 +24,7 @@ public class Pet : MonoBehaviour
         anim = GetComponent<Animator>();
         ad = GetComponent<AudioSource>();
         look = GetComponent<CharacterLookController>();
+        shop = FindAnyObjectByType<ParentShop>();
     }
 
     // Update is called once per frame
@@ -64,6 +66,7 @@ public class Pet : MonoBehaviour
             anim.SetTrigger("EatTreat");
             look.aimTarget = defaultLook.transform;
             Destroy(collision.gameObject, 0.83f);
+            shop.addMoney(2);
             state = "wander";
         }
     }

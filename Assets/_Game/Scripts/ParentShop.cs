@@ -22,4 +22,10 @@ public class ParentShop : MonoBehaviour
         }
         return false;
     }
+
+    public void addMoney(int m)
+    {
+        money += m;
+        tmp.text = "You have " + money + "$";
+    }
 }
