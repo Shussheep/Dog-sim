@@ -21,4 +21,11 @@ public class AddDogPickUp : MonoBehaviour
         }
            
     }
+    private void Update()
+    {
+        if (so.isBoght)
+        {
+            Destroy(gameObject);
+        }
+    }
 }
