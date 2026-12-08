@@ -4,7 +4,7 @@ public class ShopObject : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private Rigidbody rb;
-    private bool isBoght = false;
+    public bool isBoght = false;
     [SerializeField]private ParentShop shop;
     [SerializeField] private int cost = 1;
 

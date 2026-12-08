@@ -6,11 +6,13 @@ public class DogItem : MonoBehaviour
     private float tolarance = 0.97f;
     [SerializeField] public bool isActive = false;
     private float time = 0;
+    private ShopObject so;
    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         pet = FindAnyObjectByType<Pet>();
+        so = gameObject.GetComponent<ShopObject>();
     }
 
     // Update is called once per frame
@@ -38,7 +40,11 @@ public class DogItem : MonoBehaviour
     }
     public void setActive(bool t) 
     {
-        isActive = t;
-        pet.alert();
+        if (so.isBoght) 
+        {
+            isActive = t;
+            pet.alert();
+        }
+       
     }
 }
