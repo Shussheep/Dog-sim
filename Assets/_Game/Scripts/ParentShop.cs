@@ -3,7 +3,7 @@ using TMPro;
 
 public class ParentShop : MonoBehaviour
 {
-    [SerializeField] int money = 10;
+    [SerializeField] public int money = 10;
      TextMeshProUGUI tmp;
 
     private void Start()

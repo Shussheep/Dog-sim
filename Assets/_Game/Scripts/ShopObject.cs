@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 public class ShopObject : MonoBehaviour
 {
@@ -7,6 +8,7 @@ public class ShopObject : MonoBehaviour
     public bool isBoght = false;
     [SerializeField]private ParentShop shop;
     [SerializeField] private int cost = 1;
+    private XRGrabInteractable g;
 
 
 
@@ -14,13 +16,21 @@ public class ShopObject : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
         shop = FindAnyObjectByType<ParentShop>();
+        g = GetComponent<XRGrabInteractable>();
+
         LockBody(true);
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        if (shop.money > cost)
+        {
+            g.enabled = true;
+        }
+        else {
+            g.enabled = false;
+        }
     }
     void LockBody(bool should) 
     {
@@ -35,7 +45,8 @@ public class ShopObject : MonoBehaviour
         LockBody(false);
         GameObject next = Instantiate(this.gameObject, transform.position, transform.rotation, null);
         Rigidbody nextRb = next.GetComponent<Rigidbody>();
-        nextRb.isKinematic = false;
+
+        nextRb.isKinematic = true;
         nextRb.useGravity = true;
 
         isBoght = true;
