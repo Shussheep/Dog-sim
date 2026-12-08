@@ -16,6 +16,8 @@ public class Pet : MonoBehaviour
     private CharacterLookController look;
     [SerializeField] private GameObject defaultLook;
     [SerializeField] private ParentShop shop;
+    [SerializeField] private Camera cam;
+    private int searches = 0;
     void Start()
     {
         //   Vector3 direction = new Vector3(0, Random.Range(0, 360), 0);
@@ -30,12 +32,22 @@ public class Pet : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
+        if (state == "idle")
+        {
+            look.aimTarget = cam.transform;
+        }
         if (state == "wander")
         {
             if (timecount > 2)
             {
                 direction = Quaternion.Euler(new Vector3(0, Random.Range(0, 360), 0));
                 timecount = 0;
+                searches += 1;
+                if (searches > 10)
+                {
+                    state = "idle";
+                    searches = 0;
+                }
                 ad.Play();
             }
 
@@ -97,5 +109,10 @@ public class Pet : MonoBehaviour
         }
             
         
+    }
+
+    public void alert() 
+    {
+        state = "wander";
     }
 }

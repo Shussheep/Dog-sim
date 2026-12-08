@@ -9236,6 +9236,14 @@ PrefabInstance:
       propertyPath: m_InteractionManager
       value: 
       objectReference: {fileID: 1832217572}
+    - target: {fileID: 5320025717203277816, guid: 9f370062785efc0449d89305e8e7892a, type: 3}
+      propertyPath: cam
+      value: 
+      objectReference: {fileID: 323792381}
+    - target: {fileID: 5320025717203277816, guid: 9f370062785efc0449d89305e8e7892a, type: 3}
+      propertyPath: shop
+      value: 
+      objectReference: {fileID: 1907339039}
     - target: {fileID: 8534352738833353148, guid: 9f370062785efc0449d89305e8e7892a, type: 3}
       propertyPath: m_Name
       value: Dog_AnimRig_01 Variant

@@ -5,6 +5,7 @@ public class DogItem : MonoBehaviour
     public Pet pet;
     private float tolarance = 0.97f;
     [SerializeField] public bool isActive = false;
+    private float time = 0;
    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -17,11 +18,17 @@ public class DogItem : MonoBehaviour
     {
         if (isActive)
         {
+            time += Time.deltaTime;
             Vector3 lookAtDir = gameObject.transform.position - pet.gameObject.transform.position;
             if (Mathf.Abs(Quaternion.Dot(pet.gameObject.transform.rotation, Quaternion.LookRotation(lookAtDir))) > tolarance)
             {
                 Debug.Log("found " + tolarance);
                 pet.HanddleVission(gameObject);
+            }
+            if (time > 20) 
+            {
+                time = 0;
+                pet.alert();
             }
         }
 
@@ -32,5 +39,6 @@ public class DogItem : MonoBehaviour
     public void setActive(bool t) 
     {
         isActive = t;
+        pet.alert();
     }
 }
