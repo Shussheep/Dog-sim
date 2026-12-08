@@ -5,12 +5,12 @@ public class AddDogPickUp : MonoBehaviour
 {
   
     [SerializeField] private GameObject sc;
-    private ShopObject so;
+    private ShopObject1 so;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     private void Start()
     {
-        so = gameObject.GetComponent<ShopObject>();
+        so = gameObject.GetComponent<ShopObject1>();
     }
     public void AddDogPickUpAblity() 
     {
