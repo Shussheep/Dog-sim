@@ -13,6 +13,7 @@ public class ShopObject : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody>();
+        shop = FindAnyObjectByType<ParentShop>();
         LockBody(true);
     }
 
