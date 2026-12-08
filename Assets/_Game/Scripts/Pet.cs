@@ -47,6 +47,7 @@ public class Pet : MonoBehaviour
                 {
                     state = "idle";
                     searches = 0;
+                    return;
                 }
                 ad.Play();
             }
